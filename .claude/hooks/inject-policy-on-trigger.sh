@@ -97,7 +97,10 @@ if [ -n "$JQ" ] && [ -f "$HELPERS/eval-trigger.sh" ] && [ -f "$HELPERS/derive-tr
   # (`when: always` matches everywhere) and the per-session dedup ledger so each
   # fires at most once. There is no separate digest to dedup against; this hook is
   # the sole policy-surfacing path.
-  DIRS=("$HQ_ROOT/core/policies")
+  # personal/policies is read DIRECTLY (not via the old reindex symlink mirror
+  # into core/policies): personal is now the sole read source for the personal
+  # overlay. Both core (shipped) and personal surface — no override semantics.
+  DIRS=("$HQ_ROOT/core/policies" "$HQ_ROOT/personal/policies")
   case "$CWD" in
     *companies/*)
       co="$(printf '%s' "$CWD" | sed -nE 's#.*companies/([^/]+).*#\1#p')"
